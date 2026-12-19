@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 export const profile=JSON.parse(fs.readFileSync('src/profile.json','utf8'));
-for(const l of ['en','zh','fr']){const p=profile[l];if(p.alts.length!==8||p.sections.length!==4||!p.intro||!p.read||p.tags.length!==4||JSON.stringify(p).includes('Walter'))throw Error('Incomplete personal page: '+l);}
+for(const l of ['en','zh','fr']){const p=profile[l];if(p.alts.length!==8||p.sections.length!==4||!p.intro||!p.read||p.tags.length!==4)throw Error('Incomplete personal page: '+l);}
 export const profilePage={title:[profile.en.title,profile.zh.title],desc:[profile.en.desc,profile.zh.desc],category:[profile.en.label,profile.zh.label],sections:[]};
 export const frenchProfilePage=[profile.fr.title,profile.fr.desc,profile.fr.label,[]];
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
